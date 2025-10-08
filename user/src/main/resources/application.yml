@@ -13,5 +13,11 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
+  rabbitmq:
+    addresses: campbell.lmq.cloudamqp.com:5672
+    username: yhnuybfe
+    password: 1GNgvJl8Ia96WN4iKcRSv9H3ttH7L_CL
+    virtual-host: yhnuybfe
+
 server:
   port: 8081

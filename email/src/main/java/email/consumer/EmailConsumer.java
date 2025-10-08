@@ -1,5 +1,7 @@
 package email.consumer;
 
+import email.config.RabbitMq;
+import email.dto.EmailDto;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Component;
@@ -7,8 +9,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class EmailConsumer {
 
-    @RabbitListener(queues = "email-queue")
-    public void listenEmailQueue(@Payload String string){
-        System.out.println("Ai STRINGZINHAAAA" + string);
+    @RabbitListener(queues = RabbitMq.QUEUE_EMAIL)
+    public void listenEmailQueue(@Payload EmailDto emailDto){
+        System.out.println(emailDto.emailTo());
     }
 }
