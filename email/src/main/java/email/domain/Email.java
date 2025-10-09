@@ -3,6 +3,7 @@ package email.domain;
 import email.enums.EmailStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -12,10 +13,12 @@ import java.util.UUID;
 @Entity
 @Table(name = "tb_email")
 @AllArgsConstructor
-@NoArgsConstructor
 @Data
+@Builder
+@NoArgsConstructor
 public class Email {
 
+    @Transient
     private final long serialVersionUID = 1L;
 
     @Id
@@ -30,3 +33,5 @@ public class Email {
     private LocalDateTime sendDateEmail;
     private EmailStatus statusEmail;
 }
+
+
